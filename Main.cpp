@@ -38,11 +38,19 @@ int main() {
                 processarSelecaoTipo(5);
                 break;
                 
-            case 6: // Quick Sort
+            case 6: // Quick Sort V1 (Pivô no início)
                 processarSelecaoTipo(6);
                 break;
                 
-            case 7: // Sair
+            case 7: // Quick Sort V2 (Mediana de 3)
+                processarSelecaoTipo(7);
+                break;
+                
+            case 8: // Quick Sort V3 (Pivô aleatório)
+                processarSelecaoTipo(8);
+                break;
+                
+            case 9: // Sair
                 printf("\nSaindo do programa...\n");
                 break;
                 
@@ -50,7 +58,7 @@ int main() {
                 printf("Opcao invalida! Tente novamente.\n");
         }
         
-    } while(opcao != 7);
+    } while(opcao != 9);
     
     return 0;
 }

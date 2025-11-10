@@ -137,71 +137,228 @@ void mergeSort(int* vetor, int tamanho) {
     }
 }
 
-// Quick Sort - Versão iterativa com pilha estática para evitar overflow
-void quickSort(int* vetor, int tamanho) {
+// Função de particionamento V1 - Pivô no início
+int particionarV1(int* vetor, int baixo, int alto) {
+    // Pivô no INÍCIO
+    int pivo = vetor[baixo];
+    
+    // Particionamento
+    int i = baixo;
+    for (int j = baixo + 1; j <= alto; j++) {
+        if (vetor[j] < pivo) {
+            i++;
+            int temp = vetor[i];
+            vetor[i] = vetor[j];
+            vetor[j] = temp;
+        }
+    }
+    
+    // Coloca o pivô na posição correta
+    int temp = vetor[i];
+    vetor[i] = vetor[baixo];
+    vetor[baixo] = temp;
+    
+    return i;
+}
+
+// Quick Sort V1 - Pivô no início
+void quickSortV1(int* vetor, int tamanho) {
     if (tamanho <= 1) return;
     
-    // Pilha estática para armazenar índices (tamanho suficiente para qualquer caso)
     int pilha[100];
     int topo = -1;
     
-    // Empilha valores iniciais
     pilha[++topo] = 0;
     pilha[++topo] = tamanho - 1;
     
-    // Continua desempilhando enquanto houver elementos
     while (topo >= 0) {
-        // Desempilha alto e baixo
         int alto = pilha[topo--];
         int baixo = pilha[topo--];
         
         if (baixo < alto) {
-            // Particionamento usando o elemento do meio como pivô
-            int meio = baixo + (alto - baixo) / 2;
-            int pivo = vetor[meio];
+            // Chama função de particionamento
+            int pi = particionarV1(vetor, baixo, alto);
             
-            // Move o pivô para o final temporariamente
-            int temp = vetor[meio];
-            vetor[meio] = vetor[alto];
-            vetor[alto] = temp;
-            
-            // Particionamento
-            int i = baixo - 1;
-            for (int j = baixo; j < alto; j++) {
-                if (vetor[j] <= pivo) {
-                    i++;
-                    temp = vetor[i];
-                    vetor[i] = vetor[j];
-                    vetor[j] = temp;
-                }
-            }
-            
-            // Coloca o pivô na posição correta
-            temp = vetor[i + 1];
-            vetor[i + 1] = vetor[alto];
-            vetor[alto] = temp;
-            
-            int pi = i + 1;
-            
-            // Empilha a menor partição primeiro para otimizar uso da pilha
+            // Empilha partições
             if (pi - baixo < alto - pi) {
-                // Empilha a partição maior primeiro
                 if (pi + 1 < alto) {
                     pilha[++topo] = pi + 1;
                     pilha[++topo] = alto;
                 }
-                // Empilha a partição menor depois
                 if (baixo < pi - 1) {
                     pilha[++topo] = baixo;
                     pilha[++topo] = pi - 1;
                 }
             } else {
-                // Empilha a partição maior primeiro
                 if (baixo < pi - 1) {
                     pilha[++topo] = baixo;
                     pilha[++topo] = pi - 1;
                 }
-                // Empilha a partição menor depois
+                if (pi + 1 < alto) {
+                    pilha[++topo] = pi + 1;
+                    pilha[++topo] = alto;
+                }
+            }
+        }
+    }
+}
+
+// Função de particionamento V2 - Pivô pela mediana de 3
+int particionarV2(int* vetor, int baixo, int alto) {
+    // Calcula índices: início, meio, fim
+    int meio = baixo + (alto - baixo) / 2;
+    
+    // Ordena os três elementos para encontrar a mediana
+    // Coloca a mediana no meio
+    if (vetor[baixo] > vetor[meio]) {
+        int temp = vetor[baixo];
+        vetor[baixo] = vetor[meio];
+        vetor[meio] = temp;
+    }
+    if (vetor[baixo] > vetor[alto]) {
+        int temp = vetor[baixo];
+        vetor[baixo] = vetor[alto];
+        vetor[alto] = temp;
+    }
+    if (vetor[meio] > vetor[alto]) {
+        int temp = vetor[meio];
+        vetor[meio] = vetor[alto];
+        vetor[alto] = temp;
+    }
+    
+    // Agora vetor[meio] contém a MEDIANA dos três
+    // Move a mediana para o final temporariamente
+    int temp = vetor[meio];
+    vetor[meio] = vetor[alto];
+    vetor[alto] = temp;
+    int pivo = temp;
+    
+    // Particionamento
+    int i = baixo - 1;
+    for (int j = baixo; j < alto; j++) {
+        if (vetor[j] <= pivo) {
+            i++;
+            temp = vetor[i];
+            vetor[i] = vetor[j];
+            vetor[j] = temp;
+        }
+    }
+    
+    // Coloca o pivô na posição correta
+    temp = vetor[i + 1];
+    vetor[i + 1] = vetor[alto];
+    vetor[alto] = temp;
+    
+    return i + 1;
+}
+
+// Quick Sort V2 - Pivô no meio
+void quickSortV2(int* vetor, int tamanho) {
+    if (tamanho <= 1) return;
+    
+    int pilha[100];
+    int topo = -1;
+    
+    pilha[++topo] = 0;
+    pilha[++topo] = tamanho - 1;
+    
+    while (topo >= 0) {
+        int alto = pilha[topo--];
+        int baixo = pilha[topo--];
+        
+        if (baixo < alto) {
+            // Chama função de particionamento
+            int pi = particionarV2(vetor, baixo, alto);
+            
+            // Empilha partições
+            if (pi - baixo < alto - pi) {
+                if (pi + 1 < alto) {
+                    pilha[++topo] = pi + 1;
+                    pilha[++topo] = alto;
+                }
+                if (baixo < pi - 1) {
+                    pilha[++topo] = baixo;
+                    pilha[++topo] = pi - 1;
+                }
+            } else {
+                if (baixo < pi - 1) {
+                    pilha[++topo] = baixo;
+                    pilha[++topo] = pi - 1;
+                }
+                if (pi + 1 < alto) {
+                    pilha[++topo] = pi + 1;
+                    pilha[++topo] = alto;
+                }
+            }
+        }
+    }
+}
+
+// Função de particionamento V3 - Pivô aleatório
+int particionarV3(int* vetor, int baixo, int alto) {
+    // Escolhe um índice ALEATÓRIO entre baixo e alto
+    int indiceAleatorio = baixo + rand() % (alto - baixo + 1);
+    
+    // Move o elemento aleatório para o final
+    int temp = vetor[indiceAleatorio];
+    vetor[indiceAleatorio] = vetor[alto];
+    vetor[alto] = temp;
+    
+    // Pivô ALEATÓRIO (agora está no final)
+    int pivo = vetor[alto];
+    
+    // Particionamento
+    int i = baixo - 1;
+    for (int j = baixo; j < alto; j++) {
+        if (vetor[j] <= pivo) {
+            i++;
+            temp = vetor[i];
+            vetor[i] = vetor[j];
+            vetor[j] = temp;
+        }
+    }
+    
+    // Coloca o pivô na posição correta
+    temp = vetor[i + 1];
+    vetor[i + 1] = vetor[alto];
+    vetor[alto] = temp;
+    
+    return i + 1;
+}
+
+// Quick Sort V3 - Pivô no final
+void quickSortV3(int* vetor, int tamanho) {
+    if (tamanho <= 1) return;
+    
+    int pilha[100];
+    int topo = -1;
+    
+    pilha[++topo] = 0;
+    pilha[++topo] = tamanho - 1;
+    
+    while (topo >= 0) {
+        int alto = pilha[topo--];
+        int baixo = pilha[topo--];
+        
+        if (baixo < alto) {
+            // Chama função de particionamento
+            int pi = particionarV3(vetor, baixo, alto);
+            
+            // Empilha partições
+            if (pi - baixo < alto - pi) {
+                if (pi + 1 < alto) {
+                    pilha[++topo] = pi + 1;
+                    pilha[++topo] = alto;
+                }
+                if (baixo < pi - 1) {
+                    pilha[++topo] = baixo;
+                    pilha[++topo] = pi - 1;
+                }
+            } else {
+                if (baixo < pi - 1) {
+                    pilha[++topo] = baixo;
+                    pilha[++topo] = pi - 1;
+                }
                 if (pi + 1 < alto) {
                     pilha[++topo] = pi + 1;
                     pilha[++topo] = alto;

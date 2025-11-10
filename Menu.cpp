@@ -31,8 +31,10 @@ void exibirMenuPrincipal() {
     printf("3. SHELL SORT\n");
     printf("4. BUBBLE SORT\n");
     printf("5. MERGE SORT\n");
-    printf("6. QUICK SORT\n");
-    printf("7. SAIR\n");
+    printf("6. QUICK SORT V1 (Pivo no Inicio)\n");
+    printf("7. QUICK SORT V2 (Mediana de 3)\n");
+    printf("8. QUICK SORT V3 (Pivo Aleatorio)\n");
+    printf("9. SAIR\n");
     printf("===============================================\n");
     printf("Escolha um algoritmo: ");
 }

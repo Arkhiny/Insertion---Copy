@@ -13,7 +13,9 @@ extern void selectionSort(int* vetor, int tamanho);
 extern void shellSort(int* vetor, int tamanho);
 extern void bubbleSort(int* vetor, int tamanho);
 extern void mergeSort(int* vetor, int tamanho);
-extern void quickSort(int* vetor, int tamanho);
+extern void quickSortV1(int* vetor, int tamanho);
+extern void quickSortV2(int* vetor, int tamanho);
+extern void quickSortV3(int* vetor, int tamanho);
 
 // Gera sequências de números baseadas no tipo especificado
 int* gerarSequencia(int tipo, int tamanho) {
@@ -67,7 +69,9 @@ const char* obterNomeAlgoritmo(int algoritmo) {
         case 3: return "Shell Sort";
         case 4: return "Bubble Sort";
         case 5: return "Merge Sort";
-        case 6: return "Quick Sort";
+        case 6: return "Quick Sort V1";
+        case 7: return "Quick Sort V2";
+        case 8: return "Quick Sort V3";
         default: return "Desconhecido";
     }
 }
@@ -151,20 +155,50 @@ void criarDiretorios() {
     _mkdir("Merge Sort\\Arquivos de Tempo\\Decrescente");
     _mkdir("Merge Sort\\Arquivos de Tempo\\Random");
     
-    // Criar diretorios para Quick Sort
-    _mkdir("Quick Sort");
-    _mkdir("Quick Sort\\Arquivos de Entrada");
-    _mkdir("Quick Sort\\Arquivos de Entrada\\Crescente");
-    _mkdir("Quick Sort\\Arquivos de Entrada\\Decrescente");
-    _mkdir("Quick Sort\\Arquivos de Entrada\\Random");
-    _mkdir("Quick Sort\\Arquivos de Saida");
-    _mkdir("Quick Sort\\Arquivos de Saida\\Crescente");
-    _mkdir("Quick Sort\\Arquivos de Saida\\Decrescente");
-    _mkdir("Quick Sort\\Arquivos de Saida\\Random");
-    _mkdir("Quick Sort\\Arquivos de Tempo");
-    _mkdir("Quick Sort\\Arquivos de Tempo\\Crescente");
-    _mkdir("Quick Sort\\Arquivos de Tempo\\Decrescente");
-    _mkdir("Quick Sort\\Arquivos de Tempo\\Random");
+    // Criar diretorios para Quick Sort V1
+    _mkdir("Quick Sort V1");
+    _mkdir("Quick Sort V1\\Arquivos de Entrada");
+    _mkdir("Quick Sort V1\\Arquivos de Entrada\\Crescente");
+    _mkdir("Quick Sort V1\\Arquivos de Entrada\\Decrescente");
+    _mkdir("Quick Sort V1\\Arquivos de Entrada\\Random");
+    _mkdir("Quick Sort V1\\Arquivos de Saida");
+    _mkdir("Quick Sort V1\\Arquivos de Saida\\Crescente");
+    _mkdir("Quick Sort V1\\Arquivos de Saida\\Decrescente");
+    _mkdir("Quick Sort V1\\Arquivos de Saida\\Random");
+    _mkdir("Quick Sort V1\\Arquivos de Tempo");
+    _mkdir("Quick Sort V1\\Arquivos de Tempo\\Crescente");
+    _mkdir("Quick Sort V1\\Arquivos de Tempo\\Decrescente");
+    _mkdir("Quick Sort V1\\Arquivos de Tempo\\Random");
+    
+    // Criar diretorios para Quick Sort V2
+    _mkdir("Quick Sort V2");
+    _mkdir("Quick Sort V2\\Arquivos de Entrada");
+    _mkdir("Quick Sort V2\\Arquivos de Entrada\\Crescente");
+    _mkdir("Quick Sort V2\\Arquivos de Entrada\\Decrescente");
+    _mkdir("Quick Sort V2\\Arquivos de Entrada\\Random");
+    _mkdir("Quick Sort V2\\Arquivos de Saida");
+    _mkdir("Quick Sort V2\\Arquivos de Saida\\Crescente");
+    _mkdir("Quick Sort V2\\Arquivos de Saida\\Decrescente");
+    _mkdir("Quick Sort V2\\Arquivos de Saida\\Random");
+    _mkdir("Quick Sort V2\\Arquivos de Tempo");
+    _mkdir("Quick Sort V2\\Arquivos de Tempo\\Crescente");
+    _mkdir("Quick Sort V2\\Arquivos de Tempo\\Decrescente");
+    _mkdir("Quick Sort V2\\Arquivos de Tempo\\Random");
+    
+    // Criar diretorios para Quick Sort V3
+    _mkdir("Quick Sort V3");
+    _mkdir("Quick Sort V3\\Arquivos de Entrada");
+    _mkdir("Quick Sort V3\\Arquivos de Entrada\\Crescente");
+    _mkdir("Quick Sort V3\\Arquivos de Entrada\\Decrescente");
+    _mkdir("Quick Sort V3\\Arquivos de Entrada\\Random");
+    _mkdir("Quick Sort V3\\Arquivos de Saida");
+    _mkdir("Quick Sort V3\\Arquivos de Saida\\Crescente");
+    _mkdir("Quick Sort V3\\Arquivos de Saida\\Decrescente");
+    _mkdir("Quick Sort V3\\Arquivos de Saida\\Random");
+    _mkdir("Quick Sort V3\\Arquivos de Tempo");
+    _mkdir("Quick Sort V3\\Arquivos de Tempo\\Crescente");
+    _mkdir("Quick Sort V3\\Arquivos de Tempo\\Decrescente");
+    _mkdir("Quick Sort V3\\Arquivos de Tempo\\Random");
     
     printf("Diretorios criados com sucesso!\n");
 }
@@ -258,7 +292,11 @@ void operacoes(int algoritmo, int tipo, int tamanho) {
     } else if (algoritmo == 5) {
         mergeSort(vetor, tamanho);
     } else if (algoritmo == 6) {
-        quickSort(vetor, tamanho);
+        quickSortV1(vetor, tamanho);
+    } else if (algoritmo == 7) {
+        quickSortV2(vetor, tamanho);
+    } else if (algoritmo == 8) {
+        quickSortV3(vetor, tamanho);
     }
     
     auto fim_sort = high_resolution_clock::now();
