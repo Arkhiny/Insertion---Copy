@@ -16,6 +16,7 @@ extern void mergeSort(int* vetor, int tamanho);
 extern void quickSortV1(int* vetor, int tamanho);
 extern void quickSortV2(int* vetor, int tamanho);
 extern void quickSortV3(int* vetor, int tamanho);
+extern void heapSortMin(int* vetor, int tamanho);
 
 // Gera sequências de números baseadas no tipo especificado
 int* gerarSequencia(int tipo, int tamanho) {
@@ -72,6 +73,7 @@ const char* obterNomeAlgoritmo(int algoritmo) {
         case 6: return "Quick Sort V1";
         case 7: return "Quick Sort V2";
         case 8: return "Quick Sort V3";
+        case 9: return "Heap Sort Min";
         default: return "Desconhecido";
     }
 }
@@ -200,6 +202,21 @@ void criarDiretorios() {
     _mkdir("Quick Sort V3\\Arquivos de Tempo\\Decrescente");
     _mkdir("Quick Sort V3\\Arquivos de Tempo\\Random");
     
+    // Criar diretorios para Heap Sort Min
+    _mkdir("Heap Sort Min");
+    _mkdir("Heap Sort Min\\Arquivos de Entrada");
+    _mkdir("Heap Sort Min\\Arquivos de Entrada\\Crescente");
+    _mkdir("Heap Sort Min\\Arquivos de Entrada\\Decrescente");
+    _mkdir("Heap Sort Min\\Arquivos de Entrada\\Random");
+    _mkdir("Heap Sort Min\\Arquivos de Saida");
+    _mkdir("Heap Sort Min\\Arquivos de Saida\\Crescente");
+    _mkdir("Heap Sort Min\\Arquivos de Saida\\Decrescente");
+    _mkdir("Heap Sort Min\\Arquivos de Saida\\Random");
+    _mkdir("Heap Sort Min\\Arquivos de Tempo");
+    _mkdir("Heap Sort Min\\Arquivos de Tempo\\Crescente");
+    _mkdir("Heap Sort Min\\Arquivos de Tempo\\Decrescente");
+    _mkdir("Heap Sort Min\\Arquivos de Tempo\\Random");
+    
     printf("Diretorios criados com sucesso!\n");
 }
 
@@ -297,6 +314,8 @@ void operacoes(int algoritmo, int tipo, int tamanho) {
         quickSortV2(vetor, tamanho);
     } else if (algoritmo == 8) {
         quickSortV3(vetor, tamanho);
+    } else if (algoritmo == 9) {
+        heapSortMin(vetor, tamanho);
     }
     
     auto fim_sort = high_resolution_clock::now();

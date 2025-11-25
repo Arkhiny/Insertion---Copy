@@ -34,7 +34,8 @@ void exibirMenuPrincipal() {
     printf("6. QUICK SORT V1 (Pivo no Inicio)\n");
     printf("7. QUICK SORT V2 (Mediana de 3)\n");
     printf("8. QUICK SORT V3 (Pivo Aleatorio)\n");
-    printf("9. SAIR\n");
+    printf("9. HEAP SORT MIN\n");
+    printf("10. SAIR\n");
     printf("===============================================\n");
     printf("Escolha um algoritmo: ");
 }

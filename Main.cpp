@@ -50,7 +50,11 @@ int main() {
                 processarSelecaoTipo(8);
                 break;
                 
-            case 9: // Sair
+            case 9: // Heap Sort Min
+                processarSelecaoTipo(9);
+                break;
+                
+            case 10: // Sair
                 printf("\nSaindo do programa...\n");
                 break;
                 
@@ -58,7 +62,7 @@ int main() {
                 printf("Opcao invalida! Tente novamente.\n");
         }
         
-    } while(opcao != 9);
+    } while(opcao != 10);
     
     return 0;
 }

@@ -367,3 +367,58 @@ void quickSortV3(int* vetor, int tamanho) {
         }
     }
 }
+
+// Função auxiliar para trocar dois elementos
+void trocar(int* a, int* b) {
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+// Função para fazer heapify (Min Heap)
+void heapifyMin(int* vetor, int tamanho, int i) {
+    int menor = i;
+    int esquerda = 2 * i + 1;
+    int direita = 2 * i + 2;
+    
+    // Se o filho esquerdo é menor que a raiz
+    if (esquerda < tamanho && vetor[esquerda] < vetor[menor]) {
+        menor = esquerda;
+    }
+    
+    // Se o filho direito é menor que o menor até agora
+    if (direita < tamanho && vetor[direita] < vetor[menor]) {
+        menor = direita;
+    }
+    
+    // Se o menor não é a raiz
+    if (menor != i) {
+        trocar(&vetor[i], &vetor[menor]);
+        
+        // Recursivamente faz heapify na subárvore afetada
+        heapifyMin(vetor, tamanho, menor);
+    }
+}
+
+// Heap Sort Min - Ordenação por heap mínimo
+void heapSortMin(int* vetor, int tamanho) {
+    // Constrói o Min Heap (reorganiza o array)
+    for (int i = tamanho / 2 - 1; i >= 0; i--) {
+        heapifyMin(vetor, tamanho, i);
+    }
+    
+    // Extrai elementos do heap um por um
+    for (int i = tamanho - 1; i > 0; i--) {
+        // Move a raiz atual (menor elemento) para o final
+        trocar(&vetor[0], &vetor[i]);
+        
+        // Chama heapify na heap reduzida
+        heapifyMin(vetor, i, 0);
+    }
+    
+    // Como construímos um Min Heap, os elementos menores vão para o final
+    // Precisamos inverter o array para obter ordem crescente
+    for (int i = 0; i < tamanho / 2; i++) {
+        trocar(&vetor[i], &vetor[tamanho - 1 - i]);
+    }
+}
